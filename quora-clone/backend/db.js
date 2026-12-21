@@ -1,15 +1,19 @@
 const mongoose = require("mongoose");
 
-const url = `mongodb+srv://kalash:kalash123@cluster0.46uutt7.mongodb.net/quora-clone?retryWrites=true&w=majority`;
+const url = process.env.MONGODB_URI;
 
 module.exports.connect = () => {
+  if (!url) {
+    console.error("MONGODB_URI is not set");
+    return;
+  }
   mongoose
     .connect(url, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     })
     .then(() => {
-      console.log("mango connected");
+      console.log("MongoDB connected");
     })
-    .catch((error) => console.log("error teri mommy meri hoja:", error));
+    .catch((error) => console.error("MongoDB connection error:", error));
 };
